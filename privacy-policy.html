@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tab Lifeboat – Privacy policy</title>
+<style>
+  body { font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; color: #1d2330; }
+  h1 { font-size: 28px; margin-bottom: 4px; }
+  h2 { font-size: 19px; margin-top: 32px; }
+  .updated { color: #667085; margin-top: 0; }
+  li { margin: 4px 0; }
+</style>
+</head>
+<body>
+<h1>Tab Lifeboat – Privacy policy</h1>
+<p class="updated">Last updated: 15 December 2026</p>
+
+<p>Tab Lifeboat is a Chrome extension that saves your open windows, tabs and tab groups so you can restore them if Chrome loses your session. This policy explains what it stores and what it does with it.</p>
+
+<h2>The short version</h2>
+<p>Everything Tab Lifeboat saves stays on your computer. It makes no network requests, has no servers, uses no analytics and shares nothing with anyone, including its developer.</p>
+
+<h2>What Tab Lifeboat stores</h2>
+<ul>
+  <li><strong>Snapshots of your open tabs:</strong> the web address (URL) and title of each tab, whether it is pinned, which tab group it belongs to, and the position and size of each window.</li>
+  <li><strong>Tab group details:</strong> each group's name, colour and whether it is collapsed.</li>
+  <li><strong>Snapshot details:</strong> when each snapshot was taken, how many windows, tabs and groups it contains, and labels such as "Saved manually".</li>
+  <li><strong>Encryption keys:</strong> a public key, and a private key that is itself encrypted with your passphrase. Your passphrase is never stored.</li>
+</ul>
+<p>Tab Lifeboat does not read the content of web pages, anything you type into websites, your cookies, passwords or browsing history beyond the tabs you have open. Incognito windows are never saved.</p>
+
+<h2>How it is protected</h2>
+<p>By default, snapshots are encrypted on your computer before they are stored, using your browser's built-in cryptography (ECDH P-256 and AES-256-GCM, with your passphrase protected by PBKDF2-SHA256). Only someone who knows your passphrase can read them. Until you set a passphrase, snapshots are held in memory only and are not written to disk.</p>
+<p>You can choose to turn encryption off. Before you can, Tab Lifeboat shows a warning and asks you to confirm that you accept the risk. Snapshot times and counts are stored unencrypted so that the list of snapshots can be shown without your passphrase.</p>
+
+<h2>How it is used</h2>
+<p>Stored data is used only to show you your saved snapshots and to reopen your tabs and tab groups when you ask it to. It is not sold, transferred, used for advertising, or used for any purpose unrelated to this feature.</p>
+
+<h2>Where it goes</h2>
+<p>Nowhere. Data is kept in Chrome's local storage for the extension on your computer. Tab Lifeboat never transmits it. The only way it leaves the extension is if you choose <strong>Export</strong>, which saves an unencrypted file to your computer for you to keep.</p>
+
+<h2>How long it is kept, and how to delete it</h2>
+<ul>
+  <li>Tab Lifeboat keeps up to 100 recent snapshots and up to 30 snapshots marked "kept", removing older ones automatically.</li>
+  <li>You can delete any snapshot from the Tab Lifeboat page at any time.</li>
+  <li>Removing the extension from Chrome deletes all its stored data.</li>
+</ul>
+
+<h2>Changes</h2>
+<p>If this policy changes, the updated version will be published at this address with a new "Last updated" date.</p>
+
+<h2>Contact</h2>
+<p>Questions about this policy: <a href="mailto:tab.lifeboat@gmail.com">tab.lifeboat@gmail.com</a></p>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tab Lifeboat</title>
+<link rel="icon" href="icons/32.png">
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #fff; --text: #1d2330; --muted: #667085; --line: #e4e7ec;
+    --accent: #1a73e8; --danger: #c5221f; --keep: #b26a00;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #16181d; --card: #1f2229; --text: #e8eaed; --muted: #9aa0a6; --line: #343842;
+            --accent: #8ab4f8; --danger: #f28b82; --keep: #fdd663; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); }
+  main { max-width: 920px; margin: 0 auto; padding: 28px 20px 60px; }
+  header { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 6px; }
+  header img { width: 36px; height: 36px; }
+  h1 { font-size: 22px; margin: 0; flex: 1; }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+  button { font: inherit; border: 1px solid var(--line); background: var(--card); color: var(--text);
+           border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  @media (prefers-color-scheme: dark) { button.primary { color: #111; } }
+  button.danger { color: var(--danger); }
+  button.small { padding: 3px 9px; font-size: 12.5px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; }
+  .card.kept { border-left: 4px solid var(--keep); }
+  .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .when { font-weight: 600; }
+  .meta { color: var(--muted); }
+  .label { font-size: 12px; color: var(--keep); border: 1px solid currentColor; border-radius: 99px; padding: 1px 8px; }
+  .spacer { flex: 1; }
+  .win { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line); }
+  .win h3 { font-size: 13.5px; margin: 0 0 6px; display: flex; gap: 8px; align-items: center; }
+  .group { margin: 6px 0 6px 2px; }
+  .chip { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 9px; border-radius: 99px; color: #fff; margin-bottom: 3px; }
+  ul { list-style: none; margin: 0; padding: 0 0 0 4px; }
+  li { display: flex; align-items: center; gap: 7px; padding: 2px 0; min-width: 0; }
+  li img { width: 16px; height: 16px; flex: none; }
+  li a { color: var(--text); text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  li a:hover { text-decoration: underline; }
+  .pin { font-size: 11px; color: var(--muted); }
+  #status { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--text); color: var(--bg);
+            padding: 8px 16px; border-radius: 8px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  #status.show { opacity: 1; }
+  .empty { color: var(--muted); text-align: center; padding: 40px; }
+  #lockbar { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; margin-bottom: 16px; }
+  #lockbar.warn { border-color: var(--keep); }
+  #lockbar input[type=password] { font: inherit; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--bg); color: var(--text); min-width: 220px; }
+  #lockbar .note { color: var(--muted); font-size: 12.5px; margin-top: 6px; }
+  #lockbar.setup-box { border: 2px solid var(--accent); padding: 18px 20px; }
+  #lockbar.danger-box { border: 2px solid var(--danger); background: color-mix(in srgb, var(--danger) 8%, var(--card)); padding: 16px 20px; }
+  #lockbar h2 { font-size: 17px; margin: 0 0 8px; }
+  #lockbar p { margin: 6px 0; }
+  #lockbar ul.risk { list-style: disc; padding-left: 22px; margin: 4px 0 8px; }
+  #lockbar ul.risk li { display: list-item; padding: 1px 0; }
+  #lockbar label.tick { display: flex; gap: 8px; align-items: flex-start; font-weight: 600; margin: 12px 0 8px; cursor: pointer; }
+  #lockbar label.tick input { margin-top: 3px; }
+  #lockbar input[type=text] { font: inherit; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--bg); color: var(--text); min-width: 220px; }
+  #lockbar code { font-weight: 700; }
+  button.danger-solid { background: var(--danger); border-color: var(--danger); color: #fff; }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  .linkish { border: none; background: none; color: var(--muted); text-decoration: underline; padding: 0; font-size: 12.5px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="icons/128.png" alt="">
+    <h1>Tab Lifeboat</h1>
+    <button id="saveNow" class="primary">Save snapshot now</button>
+    <button id="exportAll">Export all</button>
+    <button id="importBtn">Import…</button>
+    <input type="file" id="importFile" accept="application/json,.json" hidden>
+  </header>
+  <p class="sub" id="summary">Loading…</p>
+  <div id="lockbar"></div>
+  <div id="list"></div>
+</main>
+<div id="status"></div>
+<script src="crypto.js"></script>
+<script src="manager.js"></script>
+</body>
+</html>
