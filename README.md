@@ -4,6 +4,8 @@ A Chrome extension that saves all your windows, tabs, pinned tabs and tab groups
 
 Everything stays on your computer, encrypted by default. Nothing is ever sent anywhere. See the [privacy policy](PRIVACY.md).
 
+*Tab Lifeboat is a personal project. It isn't affiliated with, or endorsed by, any employer or organisation.*
+
 ![Restoring a snapshot](screenshots/screenshot-1-restore.png)
 
 ## Install

@@ -1,8 +1,10 @@
 # Tab Lifeboat – Privacy policy
 
-*Last updated: 15 December 2026*
+*Last updated: 16 December 2026*
 
-Tab Lifeboat is a Chrome extension that saves your open windows, tabs and tab groups so you can restore them if Chrome loses your session. This policy explains what it stores and what it does with it.
+Tab Lifeboat is a personal project by John Fredrickson. It isn't affiliated with, or endorsed by, any employer or organisation.
+
+It is a Chrome extension that saves your open windows, tabs and tab groups so you can restore them if Chrome loses your session. This policy explains what it stores and what it does with it.
 
 ## The short version
 
